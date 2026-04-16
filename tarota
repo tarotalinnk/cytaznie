@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Wróżbiarstwo Mystyczne</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins&display=swap');
+
+body { margin:0; font-family:'Poppins',sans-serif; color:#fff; background: radial-gradient(circle at top,#6f3bbd,#1b062f);}
+h1,h2 { font-family:'Cinzel',serif;}
+a{text-decoration:none;}
+
+/* Galerie */
+.gallery { display:flex; overflow-x:auto; scroll-behavior:smooth; padding:20px; gap:15px;}
+.gallery img{height:250px; border-radius:15px; box-shadow:0 0 20px rgba(155,111,207,0.7); transition: transform 0.3s;}
+.gallery img:hover { transform: scale(1.05); }
+
+/* Introduction */
+.intro { text-align:center; padding:30px 20px; }
+.intro h1{ font-size:36px; margin-bottom:10px; color:#e8d8ff; }
+.intro p{ font-size:16px; opacity:0.85; max-width:700px; margin:auto; }
+
+/* Témoignages */
+.testimonial-box { background: rgba(20,5,40,0.85); border-radius:20px; padding:25px 20px; margin:20px auto; max-width:500px; box-shadow:0 0 25px rgba(155,111,207,0.7);}
+.testimonial-text{ font-size:14px; line-height:1.6; margin-bottom:15px;}
+.testimonial-author{ text-align:right; font-weight:bold; font-size:13px; color:#ffd700; }
+
+/* Formulaire */
+.form-box { background: rgba(20,5,40,0.85); border-radius:20px; padding:35px; width:100%; max-width:460px; box-shadow:0 0 30px rgba(155,111,207,0.7); margin:40px auto;}
+label{display:block; margin-top:15px; font-size:13px;}
+input, textarea{width:100%; padding:10px; border-radius:10px; border:none; margin-top:6px; font-size:14px;}
+textarea{min-height:90px;}
+button{width:100%; margin-top:22px; padding:13px; border-radius:14px; border:none; background: linear-gradient(135deg,#9b6fcf,#d3a9ff); color:#2b0c44; font-size:16px; font-weight:bold; cursor:pointer;}
+button:hover{opacity:0.9;}
+.price{text-align:center; margin-top:20px; font-size:18px; color:gold; font-weight:bold;}
+
+/* WhatsApp */
+.whatsapp-btn{text-align:center; margin-top:25px;}
+.whatsapp-btn a{ text-decoration:none; background:#25D366; color:white; padding:12px 25px; border-radius:25px; font-weight:bold; font-family:'Poppins',sans-serif; box-shadow:0 0 20px rgba(37,211,102,0.6); display:inline-block; }
+</style>
+</head>
+<body>
+
+<!-- Galerie -->
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=500&q=80" alt="Mystic 1">
+<img src="https://images.unsplash.com/photo-1610395150980-b69a0a960676?auto=format&fit=crop&w=500&q=80" alt="Mystic 2">
+<img src="https://images.unsplash.com/photo-1620805292221-2f7447b2b353?auto=format&fit=crop&w=500&q=80" alt="Mystic 3">
+<img src="https://images.unsplash.com/photo-1612817154093-c2b06231855b?auto=format&fit=crop&w=500&q=80" alt="Mystic 4">
+</div>
+
+<!-- Introduction -->
+<div class="intro">
+<h1>🔮 Wróżbiarstwo Mystyczne</h1>
+<p>Odkryj swoje przeznaczenie dzięki naszym konsultacjom. Nasza energia i wiedza pomogą Ci znaleźć odpowiedzi, których szukasz. Dołącz do setek zadowolonych klientów.</p>
+</div>
+
+<!-- Témoignages -->
+<h2 style="text-align:center; margin-top:40px; color:#e8d8ff;">Opinie klientów</h2>
+
+<div class="testimonial-box">
+<div class="testimonial-text">"Konsultacja była niezwykle trafna. Wszystko zostało wyjaśnione w jasny i przyjazny sposób. Polecam!"</div>
+<div class="testimonial-author">– Anna K.</div>
+</div>
+
+<div class="testimonial-box">
+<div class="testimonial-text">"Profesjonalne podejście i szybka odpowiedź. Czuję, że dostałam dokładnie to, czego potrzebowałam."</div>
+<div class="testimonial-author">– Michał P.</div>
+</div>
+
+<div class="testimonial-box">
+<div class="testimonial-text">"Bardzo przyjazna atmosfera, czułam się swobodnie, a porady były trafne i pomocne."</div>
+<div class="testimonial-author">– Katarzyna L.</div>
+</div>
+
+<!-- Formulaire -->
+<div class="form-box">
+<h2>🔮 Umów konsultację</h2>
+<form onsubmit="openWhatsApp(); return false;">
+<label>Imię</label>
+<input type="text" name="imie" id="imie" required>
+<label>Nazwisko</label>
+<input type="text" name="nazwisko" id="nazwisko" required>
+<label>Data urodzenia</label>
+<input type="date" name="data_urodzenia" id="data" required>
+<label>Pytanie / problem</label>
+<textarea name="pytanie" id="pytanie" placeholder="Opisz swoją sytuację..." required></textarea>
+<div class="price">180 zł</div>
+<button type="submit">Wyślij zgłoszenie</button>
+</form>
+</div>
+
+<!-- WhatsApp Script -->
+<script>
+function openWhatsApp(){
+  var imie = document.getElementById('imie').value;
+  var nazwisko = document.getElementById('nazwisko').value;
+  var data = document.getElementById('data').value;
+  var pytanie = document.getElementById('pytanie').value;
+  
+  var text = "Witam, chcę umówić konsultację\nImię: "+imie+"\nNazwisko: "+nazwisko+"\nData urodzenia: "+data+"\nPytanie: "+pytanie+"\nKwota: 180 zł";
+  
+  var url = "https://wa.me/48662700847?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
